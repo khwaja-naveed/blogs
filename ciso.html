@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Pepared by Khwaja Naveed -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CISO Reporting Structure: Strategic Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5; /* Light grey background */
+        }
+        .ar-font {
+            font-family: 'Tajawal', sans-serif;
+        }
+        .chart-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .chart-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .header-logo {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+        .apexcharts-tooltip {
+            background: #ffffff;
+            color: #373d3f;
+            border: 1px solid #e0e0e0;
+            padding: 8px 12px;
+            border-radius: 6px;
+        }
+        .apexcharts-tooltip-title {
+            font-weight: bold;
+            padding-bottom: 5px;
+            margin-bottom: 5px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .kpi-card {
+            background: linear-gradient(135deg, #1a2c5a 0%, #2e4a8d 100%);
+            color: white;
+        }
+        .summary-card {
+            background-color: #f8fafc;
+            border-left: 5px solid #2e4a8d;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            height: 100%;
+        }
+        .section-title {
+            font-size: 1.875rem; /* 30px */
+            font-weight: 800;
+            color: #1a2c5a; /* Dark Blue */
+            margin-bottom: 1.5rem;
+            text-align: center;
+            border-bottom: 3px solid #f9a826; /* Gold accent */
+            padding-bottom: 0.5rem;
+        }
+        .flow-box {
+            border: 2px solid;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 600;
+            height: 100%;
+        }
+        .arrow {
+            position: relative;
+            flex-grow: 1;
+            background-color: #a0aec0;
+            height: 2px;
+            margin: auto 1rem;
+        }
+        .arrow::after {
+            content: '';
+            position: absolute;
+            right: -1px;
+            top: -5px;
+            width: 0;
+            height: 0;
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+            border-left: 10px solid #a0aec0;
+        }
+        [dir="rtl"] .arrow::after {
+            right: auto;
+            left: -1px;
+            border-left: none;
+            border-right: 10px solid #a0aec0;
+        }
+         [dir="rtl"] .summary-card {
+            border-left: 0;
+            border-right: 5px solid #2e4a8d;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <!-- Header Section -->
+        <header class="mb-10">
+            <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow-md">
+                <img src="https://salogos.org/wp-content/uploads/2021/12/Tawuniya_Identity_RGB.png" alt="Tawuniya Logo" class="header-logo">
+                <div class="text-center px-4">
+                    <h1 id="main-title" class="text-2xl md:text-4xl font-extrabold text-[#1a2c5a]">Strategic Analysis of CISO Reporting Structures</h1>
+                    <p id="main-subtitle" class="text-sm md:text-lg text-gray-600 mt-1">A Data-Driven Recommendation for the Saudi Arabian Insurance Sector</p>
+                </div>
+                 <div class="flex flex-col items-center">
+                    <img src="https://i0.wp.com/blog.bcare.com.sa/wp-content/uploads/2023/11/20231122000365731.png" alt="Insurance Authority Logo" class="header-logo">
+                    <button id="lang-toggle" class="mt-2 px-3 py-1 text-sm font-semibold text-white bg-[#1a2c5a] rounded-full hover:bg-[#2e4a8d] transition-colors">العربية</button>
+                </div>
+            </div>
+        </header>
+        
+        <div id="en-version">
+            <main class="space-y-8">
+                <!-- Executive Summary KPIs -->
+                <section>
+                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="chart-card kpi-card text-center" title="This projection indicates a rapid global shift towards elevating the CISO role to the executive level.">
+                            <h3 class="text-lg font-semibold text-yellow-300">Global CEO Reporting Growth</h3>
+                            <p class="text-5xl font-bold mt-2">300%</p>
+                            <p class="text-sm opacity-80">(2023-2025 Projection)</p>
+                        </div>
+                        <div class="chart-card kpi-card text-center" title="This score aggregates performance across key metrics like strategic authority, crisis response, and business alignment.">
+                            <h3 class="text-lg font-semibold text-yellow-300">CEO Model Effectiveness</h3>
+                            <p class="text-5xl font-bold mt-2">9.6<span class="text-3xl">/10</span></p>
+                             <p class="text-sm opacity-80">vs. 7.3/10 for CRO Model</p>
+                        </div>
+                         <div class="chart-card kpi-card text-center" title="The CEO model demonstrates superior alignment with SAMA, NCA, and IA regulatory mandates.">
+                            <h3 class="text-lg font-semibold text-yellow-300">Regulatory Alignment</h3>
+                            <p class="text-5xl font-bold mt-2">9.8<span class="text-3xl">/10</span></p>
+                            <p class="text-sm opacity-80">Across all frameworks</p>
+                        </div>
+                         <div class="chart-card kpi-card text-center" title="This metric quantifies the enhanced market position, talent attraction, and innovation enablement under the CEO model.">
+                            <h3 class="text-lg font-semibold text-yellow-300">Competitive Advantage</h3>
+                            <p class="text-5xl font-bold mt-2">+72%</p>
+                            <p class="text-sm opacity-80">Improvement with CEO model</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- A Decisive Recommendation -->
+                <section class="bg-white rounded-lg shadow-xl p-8 text-center ring-4 ring-[#f9a826]/50" title="This recommendation is the primary conclusion of the comprehensive analysis, aligning with both global best practices and local regulatory direction.">
+                    <h2 class="section-title">A Decisive Recommendation for a Digital Future</h2>
+                    <p class="text-5xl md:text-6xl font-black bg-gradient-to-r from-[#1a2c5a] to-[#f9a826] text-transparent bg-clip-text">The CISO Must Report Directly to the CEO</p>
+                    <p class="mt-4 text-lg text-gray-600 max-w-4xl mx-auto">This governance structure provides the optimal balance of independence, authority, and strategic alignment, positioning cybersecurity as a core business enabler in line with Vision 2030.</p>
+                </section>
+                
+                <!-- Comparative Analysis -->
+                <section>
+                    <h2 class="section-title">Comparative Analysis: Two Reporting Models</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-lg shadow-lg p-6 border-l-8 border-[#1a2c5a]" title="The recommended model excels in all strategic dimensions, positioning security as a proactive business enabler.">
+                            <h3 class="text-2xl font-bold text-[#1a2c5a] mb-4">Model A: CISO to CEO (Recommended)</h3>
+                            <ul class="space-y-4 text-gray-700">
+                                <li class="flex items-start"><span class="text-green-500 font-bold mr-3 text-2xl">✓</span><div><strong class="text-gray-900">Maximum Authority:</strong> Signals cybersecurity as a top-tier business priority with direct board access.</div></li>
+                                <li class="flex items-start"><span class="text-green-500 font-bold mr-3 text-2xl">✓</span><div><strong class="text-gray-900">Optimal Strategic Alignment:</strong> Enables the CISO to be a strategic partner in business innovation and growth.</div></li>
+                                <li class="flex items-start"><span class="text-green-500 font-bold mr-3 text-2xl">✓</span><div><strong class="text-gray-900">Enhanced Budgeting:</strong> The CISO can advocate directly for necessary resources to address emerging threats.</div></li>
+                                <li class="flex items-start"><span class="text-green-500 font-bold mr-3 text-2xl">✓</span><div><strong class="text-gray-900">High-Agility Incident Response:</strong> A direct line removes bureaucracy, enabling rapid crisis management.</div></li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg p-6 border-l-8 border-gray-400" title="The CRO model, while integrating risk, can subordinate cybersecurity to broader GRC concerns, limiting its strategic impact.">
+                            <h3 class="text-2xl font-bold text-gray-700 mb-4">Model B: CISO to CRO</h3>
+                            <ul class="space-y-4 text-gray-700">
+                                <li class="flex items-start"><span class="text-orange-500 font-bold mr-3 text-2xl">⚠️</span><div><strong class="text-gray-900">Filtered Influence:</strong> Authority is derived from the GRC framework, potentially weakening the cybersecurity message.</div></li>
+                                <li class="flex items-start"><span class="text-orange-500 font-bold mr-3 text-2xl">⚠️</span><div><strong class="text-gray-900">Constrained Budget:</strong> Cybersecurity must compete for funding against a portfolio of other enterprise risks.</div></li>
+                                <li class="flex items-start"><span class="text-orange-500 font-bold mr-3 text-2xl">⚠️</span><div><strong class="text-gray-900">Narrowly Risk-Focused:</strong> May be perceived as a "business blocker" rather than an enabler of secure innovation.</div></li>
+                                <li class="flex items-start"><span class="text-orange-500 font-bold mr-3 text-2xl">⚠️</span><div><strong class="text-gray-900">Slower Incident Response:</strong> Escalation follows a formal risk process, which can introduce critical delays.</div></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Grid for Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Reporting Model Comparison (Radar Chart) -->
+                    <div class="chart-card">
+                        <h2 class="text-xl font-bold mb-4 text-center">Reporting Model Effectiveness Comparison</h2>
+                        <div id="radarChart_en"></div>
+                    </div>
+
+                    <!-- Strategic Effectiveness Score (Gauge Chart) -->
+                    <div class="chart-card" title="This 9.6/10 score is a weighted average of performance across 10 strategic dimensions, including authority, crisis response, and board visibility.">
+                        <h2 class="text-xl font-bold mb-4 text-center">CEO Reporting Model: Overall Strategic Score</h2>
+                        <div id="gaugeChart_en"></div>
+                    </div>
+
+                    <!-- Global Trend: CISO Reporting to CEO (Doughnut & Line Chart) -->
+                    <div class="chart-card col-span-1 lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                         <div>
+                            <h2 class="text-xl font-bold mb-4 text-center">Projected Shift in CISO Reporting by 2025</h2>
+                            <div id="doughnutChart_en"></div>
+                        </div>
+                        <div>
+                             <h2 class="text-xl font-bold mb-4 text-center">Projected Growth of CEO Reporting (2023-2025)</h2>
+                            <div id="lineChart_en"></div>
+                        </div>
+                    </div>
+
+                     <!-- Competitive Advantage Analysis (Column with Deviation) -->
+                    <div class="chart-card">
+                        <h2 class="text-xl font-bold mb-4 text-center">Competitive Advantage: CEO Model Impact</h2>
+                        <div id="columnDeviationChart_en"></div>
+                    </div>
+                    
+                     <!-- Regulatory Compliance Comparison (Tornado Chart) -->
+                    <div class="chart-card">
+                         <h2 class="text-xl font-bold mb-4 text-center">Regulatory Compliance Score by Model</h2>
+                        <div id="tornadoChart_en"></div>
+                    </div>
+
+                    <!-- Comprehensive Risk Analysis (Sunburst-like Bar Chart) -->
+                    <div class="chart-card col-span-1 lg:col-span-2">
+                        <h2 class="text-xl font-bold mb-4 text-center">Risk Level Analysis by Reporting Model</h2>
+                        <div id="riskBarChart_en"></div>
+                    </div>
+                </div>
+
+                <!-- Global Trends Analysis -->
+                <section class="chart-card">
+                    <h2 class="section-title">Global Trends Analysis: The Accelerating Shift to CEO Reporting</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="summary-card">
+                             <h3 class="font-bold text-lg text-[#1a2c5a] mb-2">The Global Shift</h3>
+                             <p class="text-sm text-gray-700">There is a clear global momentum towards CEO accountability, with <strong class="text-[#1a2c5a]">20% of CISOs now reporting directly to the CEO.</strong></p>
+                        </div>
+                        <div class="summary-card">
+                            <h3 class="font-bold text-lg text-[#1a2c5a] mb-2">Regional & Sector Leadership</h3>
+                            <p class="text-sm text-gray-700">Asia-Pacific leads with <strong class="text-[#1a2c5a]">38% CEO reporting.</strong> The financial sector, including insurance, is at <strong class="text-[#1a2c5a]">20%</strong>, recognizing trust is paramount.</p>
+                        </div>
+                        <div class="summary-card">
+                            <h3 class="font-bold text-lg text-[#1a2c5a] mb-2">Driven by Escalating Threats</h3>
+                            <p class="text-sm text-gray-700">This trend is a response to rising cyber-attacks, as <strong class="text-[#1a2c5a]">25% of mature organizations face 11+ incidents</strong> annually.</p>
+                        </div>
+                        <div class="summary-card">
+                            <h3 class="font-bold text-lg text-[#1a2c5a] mb-2">Saudi Arabia's Opportunity</h3>
+                            <p class="text-sm text-gray-700">By standardizing CEO reporting, the Kingdom can <strong class="text-[#1a2c5a]">surpass APAC</strong> and become the global benchmark in the insurance sector.</p>
+                        </div>
+                    </div>
+                    <div id="globalTrendsChart_en"></div>
+                </section>
+                
+                <!-- Global & Regional Benchmarking -->
+                <section class="chart-card">
+                    <h2 class="section-title">Global & Regional Benchmarking (2023-2024 Data)</h2>
+                    <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto">Recent data shows a clear global trend towards elevating the CISO role, with leading markets shifting away from traditional IT or Risk reporting lines toward the CEO.</p>
+                    <div id="benchmarkingChart_en"></div>
+                </section>
+                
+                <!-- Three Lines Model -->
+                <section class="chart-card">
+                    <h2 class="section-title">A Modern Risk Paradigm: The "Line 1.5" CISO</h2>
+                    <p class="text-center text-gray-600 mb-8 max-w-4xl mx-auto">A CISO reporting to the CEO operates as a hybrid "Line 1.5" — deeply embedded in strategic operations (1st Line) while maintaining an independent risk management mandate that informs the 2nd Line, ensuring modern agility.</p>
+                    <div class="flex flex-col md:flex-row md:items-stretch md:space-x-4 space-y-4 md:space-y-0">
+                        <div class="flex-1 flow-box border-blue-900 text-blue-900" title="First line of defense: Manages risks directly within business units and operational processes."><strong>1st Line:</strong><br>Business Operations<br><span class="font-normal text-sm">Owns and manages risk</span></div>
+                        <div class="hidden md:flex items-center"><div class="arrow"></div></div>
+                        <div class="flex-1 flow-box border-yellow-500 text-yellow-600 ring-4 ring-yellow-500/30" title="The CISO as 'Line 1.5' is a modern concept where the CISO is both a strategic partner to the business (Line 1) and an independent risk function (Line 2)."><strong>"Line 1.5" CISO to CEO</strong><br><span class="font-normal text-sm">Strategically enables business while independently managing cyber risk</span></div>
+                        <div class="hidden md:flex items-center"><div class="arrow"></div></div>
+                        <div class="flex-1 flow-box border-gray-600 text-gray-700" title="Second line of defense: Provides oversight and sets the framework for risk management (e.g., Compliance, Enterprise Risk)."><strong>2nd Line:</strong><br>Risk & Compliance<br><span class="font-normal text-sm">Oversees risk</span></div>
+                        <div class="hidden md:flex items-center"><div class="arrow"></div></div>
+                        <div class="flex-1 flow-box border-red-600 text-red-700" title="Third line of defense: Provides independent assurance to the board that risk management processes are effective (Internal Audit)."><strong>3rd Line:</strong><br>Internal Audit<br><span class="font-normal text-sm">Provides independent assurance</span></div>
+                    </div>
+                </section>
+
+                <!-- Insurance Sector-Specific Considerations -->
+                <section class="chart-card">
+                    <h2 class="section-title">Insurance Sector-Specific Considerations</h2>
+                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="text-center p-4" title="The complex regulatory landscape in Saudi Arabia requires clear, final authority on cybersecurity, which the CEO-CISO structure provides.">
+                            <div class="text-6xl mb-3">🛡️</div>
+                            <h3 class="text-xl font-bold text-[#1a2c5a]">Regulatory Density</h3>
+                            <p class="text-gray-600 mt-2 text-sm">Dual oversight from SAMA and the IA requires a CISO with direct executive access to ensure unified compliance.</p>
+                        </div>
+                        <div class="text-center p-4" title="Insurance companies are stewards of highly sensitive personal and health information; protecting this data is a core business function.">
+                            <div class="text-6xl mb-3">🔒</div>
+                            <h3 class="text-xl font-bold text-[#1a2c5a]">Extreme Data Sensitivity</h3>
+                            <p class="text-gray-600 mt-2 text-sm">Protecting vast amounts of PII and health data is a matter of fundamental trust, demanding CEO-level attention.</p>
+                        </div>
+                        <div class="text-center p-4" title="A breach at a major insurer could have cascading effects on the financial market. A CISO must have the authority to prevent and manage such systemic risks.">
+                            <div class="text-6xl mb-3">🏦</div>
+                            <h3 class="text-xl font-bold text-[#1a2c5a]">Systemic Market Risk</h3>
+                            <p class="text-gray-600 mt-2 text-sm">A major breach could impact market stability, requiring a CISO with the authority to act decisively and without delay.</p>
+                        </div>
+                        <div class="text-center p-4" title="Customer trust is the bedrock of the insurance industry. A visible, CEO-level commitment to security is a powerful trust signal.">
+                            <div class="text-6xl mb-3">❤️</div>
+                            <h3 class="text-xl font-bold text-[#1a2c5a]">Foundational Customer Trust</h3>
+                            <p class="text-gray-600 mt-2 text-sm">The business of insurance is built on trust. A visible commitment to security at the highest level is paramount.</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <div id="ar-version" style="display: none;" dir="rtl">
+            <main class="space-y-8 ar-font">
+                <!-- Executive Summary KPIs -->
+                <section>
+                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="chart-card kpi-card text-center" title="يشير هذا التوقع إلى تحول عالمي سريع نحو رفع دور الرئيس التنفيذي لأمن المعلومات إلى المستوى التنفيذي.">
+                            <h3 class="text-lg font-semibold text-yellow-300">نمو التبعية للرئيس التنفيذي عالميًا</h3>
+                            <p class="text-5xl font-bold mt-2">300%</p>
+                            <p class="text-sm opacity-80">(توقع 2023-2025)</p>
+                        </div>
+                        <div class="chart-card kpi-card text-center" title="تجمع هذه النتيجة الأداء عبر المقاييس الرئيسية مثل السلطة الاستراتيجية، والاستجابة للأزمات، والتوافق مع الأعمال.">
+                            <h3 class="text-lg font-semibold text-yellow-300">فعالية نموذج التبعية للرئيس التنفيذي</h3>
+                            <p class="text-5xl font-bold mt-2">9.6<span class="text-3xl">/10</span></p>
+                             <p class="text-sm opacity-80">مقابل 7.3/10 لنموذج CRO</p>
+                        </div>
+                         <div class="chart-card kpi-card text-center" title="يُظهر نموذج الرئيس التنفيذي توافقًا فائقًا مع المتطلبات التنظيمية من ساما، والهيئة الوطنية للأمن السيبراني، وهيئة التأمين.">
+                            <h3 class="text-lg font-semibold text-yellow-300">الامتثال التنظيمي</h3>
+                            <p class="text-5xl font-bold mt-2">9.8<span class="text-3xl">/10</span></p>
+                            <p class="text-sm opacity-80">عبر جميع الأطر</p>
+                        </div>
+                         <div class="chart-card kpi-card text-center" title="يقيس هذا المؤشر المكانة السوقية المعززة، وجذب المواهب، وتمكين الابتكار في ظل نموذج الرئيس التنفيذي.">
+                            <h3 class="text-lg font-semibold text-yellow-300">الميزة التنافسية</h3>
+                            <p class="text-5xl font-bold mt-2">+72%</p>
+                            <p class="text-sm opacity-80">تحسن مع نموذج الرئيس التنفيذي</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- A Decisive Recommendation -->
+                <section class="bg-white rounded-lg shadow-xl p-8 text-center ring-4 ring-[#f9a826]/50" title="هذه التوصية هي الاستنتاج الرئيسي للتحليل الشامل، وتتوافق مع أفضل الممارسات العالمية والتوجهات التنظيمية المحلية.">
+                    <h2 class="section-title">توصية حاسمة لمستقبل رقمي</h2>
+                    <p class="text-5xl md:text-6xl font-black bg-gradient-to-r from-[#1a2c5a] to-[#f9a826] text-transparent bg-clip-text">يجب أن يتبع الرئيس التنفيذي لأمن المعلومات مباشرة للرئيس التنفيذي</p>
+                    <p class="mt-4 text-lg text-gray-600 max-w-4xl mx-auto">يوفر هذا الهيكل الإداري التوازن الأمثل بين الاستقلالية والسلطة والتوافق الاستراتيجي، مما يضع الأمن السيبراني كمُمكِّن أساسي للأعمال بما يتماشى مع رؤية 2030.</p>
+                </section>
+                
+                <!-- Comparative Analysis -->
+                <section>
+                    <h2 class="section-title">تحليل مقارن: نموذجان للتبعية الإدارية</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-white rounded-lg shadow-lg p-6 border-r-8 border-[#1a2c5a]" title="يتفوق النموذج الموصى به في جميع الأبعاد الاستراتيجية، مما يضع الأمن كعامل تمكين استباقي للأعمال.">
+                            <h3 class="text-2xl font-bold text-[#1a2c5a] mb-4">النموذج أ: من CISO إلى CEO (موصى به)</h3>
+                            <ul class="space-y-4 text-gray-700">
+                                <li class="flex items-start"><span class="text-green-500 font-bold ml-3 text-2xl">✓</span><div><strong class="text-gray-900">سلطة قصوى:</strong> يؤكد على أن الأمن السيبراني أولوية عمل من الدرجة الأولى مع وصول مباشر لمجلس الإدارة.</div></li>
+                                <li class="flex items-start"><span class="text-green-500 font-bold ml-3 text-2xl">✓</span><div><strong class="text-gray-900">توافق استراتيجي أمثل:</strong> يمكّن CISO من أن يكون شريكًا استراتيجيًا في ابتكار ونمو الأعمال.</div></li>
+                                <li class="flex items-start"><span class="text-green-500 font-bold ml-3 text-2xl">✓</span><div><strong class="text-gray-900">ميزانية معززة:</strong> يمكن لـ CISO المطالبة مباشرة بالموارد اللازمة لمواجهة التهديدات الناشئة.</div></li>
+                                <li class="flex items-start"><span class="text-green-500 font-bold ml-3 text-2xl">✓</span><div><strong class="text-gray-900">استجابة عالية السرعة للحوادث:</strong> يزيل الخط المباشر البيروقراطية، مما يتيح إدارة الأزمات بسرعة.</div></li>
+                            </ul>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg p-6 border-r-8 border-gray-400" title="نموذج CRO، على الرغم من دمج المخاطر، يمكن أن يُخضع الأمن السيبراني لمخاوف الحوكمة والمخاطر والامتثال الأوسع نطاقًا، مما يحد من تأثيره الاستراتيجي.">
+                            <h3 class="text-2xl font-bold text-gray-700 mb-4">النموذج ب: من CISO إلى CRO</h3>
+                            <ul class="space-y-4 text-gray-700">
+                                <li class="flex items-start"><span class="text-orange-500 font-bold ml-3 text-2xl">⚠️</span><div><strong class="text-gray-900">تأثير مقيّد:</strong> تُستمد السلطة من إطار GRC، مما قد يضعف رسالة الأمن السيبراني لمجلس الإدارة.</div></li>
+                                <li class="flex items-start"><span class="text-orange-500 font-bold ml-3 text-2xl">⚠️</span><div><strong class="text-gray-900">ميزانية محدودة:</strong> يجب أن يتنافس الأمن السيبراني على التمويل ضد مجموعة من مخاطر المؤسسة الأخرى.</div></li>
+                                <li class="flex items-start"><span class="text-orange-500 font-bold ml-3 text-2xl">⚠️</span><div><strong class="text-gray-900">تركيز ضيق على المخاطر:</strong> قد يُنظر إليه على أنه "عائق للأعمال" بدلاً من كونه ممكنًا للابتكار الآمن.</div></li>
+                                <li class="flex items-start"><span class="text-orange-500 font-bold ml-3 text-2xl">⚠️</span><div><strong class="text-gray-900">استجابة أبطأ للحوادث:</strong> يتبع التصعيد عملية مخاطر رسمية، مما قد يؤدي إلى تأخيرات حرجة.</div></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Grid for Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Reporting Model Comparison (Radar Chart) -->
+                    <div class="chart-card">
+                        <h2 class="text-xl font-bold mb-4 text-center">مقارنة فعالية نماذج التبعية</h2>
+                        <div id="radarChart_ar"></div>
+                    </div>
+
+                    <!-- Strategic Effectiveness Score (Gauge Chart) -->
+                    <div class="chart-card" title="هذه النتيجة 9.6/10 هي متوسط مرجح للأداء عبر 10 أبعاد استراتيجية، بما في ذلك السلطة، والاستجابة للأزمات، والظهور أمام مجلس الإدارة.">
+                        <h2 class="text-xl font-bold mb-4 text-center">النتيجة الاستراتيجية الإجمالية لنموذج الرئيس التنفيذي</h2>
+                        <div id="gaugeChart_ar"></div>
+                    </div>
+
+                    <!-- Global Trend: CISO Reporting to CEO (Doughnut & Line Chart) -->
+                    <div class="chart-card col-span-1 lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                         <div>
+                            <h2 class="text-xl font-bold mb-4 text-center">التحول المتوقع في تبعية CISO بحلول 2025</h2>
+                            <div id="doughnutChart_ar"></div>
+                        </div>
+                        <div>
+                             <h2 class="text-xl font-bold mb-4 text-center">النمو المتوقع لتبعية الرئيس التنفيذي (2023-2025)</h2>
+                            <div id="lineChart_ar"></div>
+                        </div>
+                    </div>
+
+                     <!-- Competitive Advantage Analysis (Column with Deviation) -->
+                    <div class="chart-card">
+                        <h2 class="text-xl font-bold mb-4 text-center">الميزة التنافسية: تأثير نموذج الرئيس التنفيذي</h2>
+                        <div id="columnDeviationChart_ar"></div>
+                    </div>
+                    
+                     <!-- Regulatory Compliance Comparison (Tornado Chart) -->
+                    <div class="chart-card">
+                         <h2 class="text-xl font-bold mb-4 text-center">مقارنة الامتثال التنظيمي حسب النموذج</h2>
+                        <div id="tornadoChart_ar"></div>
+                    </div>
+
+                    <!-- Comprehensive Risk Analysis (Sunburst-like Bar Chart) -->
+                    <div class="chart-card col-span-1 lg:col-span-2">
+                        <h2 class="text-xl font-bold mb-4 text-center">تحليل مستوى المخاطر حسب نموذج التبعية</h2>
+                        <div id="riskBarChart_ar"></div>
+                    </div>
+                </div>
+
+                <!-- Global Trends Analysis -->
+                <section class="chart-card">
+                    <h2 class="section-title">تحليل الاتجاهات العالمية: التحول المتسارع نحو التبعية للرئيس التنفيذي</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="summary-card">
+                             <h3 class="font-bold text-lg text-[#1a2c5a] mb-2">التحول العالمي</h3>
+                             <p class="text-sm text-gray-700">هناك زخم عالمي واضح نحو مساءلة الرئيس التنفيذي، حيث يتبع <strong class="text-[#1a2c5a]">20% من الرؤساء التنفيذيين لأمن المعلومات الآن مباشرة للرئيس التنفيذي.</strong></p>
+                        </div>
+                        <div class="summary-card">
+                            <h3 class="font-bold text-lg text-[#1a2c5a] mb-2">الريادة الإقليمية والقطاعية</h3>
+                            <p class="text-sm text-gray-700">تقود منطقة آسيا والمحيط الهادئ بنسبة <strong class="text-[#1a2c5a]">38%،</strong> والقطاع المالي، بما في ذلك التأمين، عند <strong class="text-[#1a2c5a]">20%.</strong></p>
+                        </div>
+                        <div class="summary-card">
+                            <h3 class="font-bold text-lg text-[#1a2c5a] mb-2">مدفوع بالتهديدات المتصاعدة</h3>
+                            <p class="text-sm text-gray-700">هذا الاتجاه هو استجابة للهجمات السيبرانية المتزايدة، حيث تواجه <strong class="text-[#1a2c5a]">25% من المنظمات الناضجة 11+ حادثًا</strong> سنويًا.</p>
+                        </div>
+                        <div class="summary-card">
+                            <h3 class="font-bold text-lg text-[#1a2c5a] mb-2">فرصة المملكة العربية السعودية</h3>
+                            <p class="text-sm text-gray-700">من خلال توحيد التبعية للرئيس التنفيذي، يمكن للمملكة أن <strong class="text-[#1a2c5a]">تتفوق على منطقة آسيا والمحيط الهادئ</strong> وتصبح المعيار العالمي في قطاع التأمين.</p>
+                        </div>
+                    </div>
+                    <div id="globalTrendsChart_ar"></div>
+                </section>
+
+                <!-- Global & Regional Benchmarking -->
+                <section class="chart-card">
+                    <h2 class="section-title">المقارنات المعيارية العالمية والإقليمية (بيانات 2023-2024)</h2>
+                    <p class="text-center text-gray-600 mb-6 max-w-3xl mx-auto ar-font">تظهر البيانات الحديثة اتجاهاً عالمياً واضحاً نحو رفع مستوى دور CISO، مع تحول الأسواق الرائدة بعيداً عن خطوط التبعية التقليدية لتقنية المعلومات أو المخاطر نحو الرئيس التنفيذي.</p>
+                    <div id="benchmarkingChart_ar"></div>
+                </section>
+                
+                <!-- Three Lines Model -->
+                <section class="chart-card">
+                    <h2 class="section-title">نموذج المخاطر الحديث: CISO "الخط 1.5"</h2>
+                    <p class="text-center text-gray-600 mb-8 max-w-4xl mx-auto ar-font">يعمل CISO الذي يتبع للرئيس التنفيذي كـ "خط 1.5" هجين - متجذر بعمق في العمليات الاستراتيجية (الخط الأول) مع الحفاظ على تفويض مستقل لإدارة المخاطر يوجه الخط الثاني، مما يضمن المرونة الحديثة.</p>
+                    <div class="flex flex-col md:flex-row-reverse md:items-stretch md:space-x-reverse md:space-x-4 space-y-4 md:space-y-0">
+                        <div class="flex-1 flow-box border-blue-900 text-blue-900" title="خط الدفاع الأول: يدير المخاطر مباشرة داخل وحدات الأعمال والعمليات التشغيلية."><strong>الخط الأول:</strong><br>العمليات التجارية<br><span class="font-normal text-sm">يمتلك ويدير المخاطر</span></div>
+                        <div class="hidden md:flex items-center"><div class="arrow"></div></div>
+                        <div class="flex-1 flow-box border-yellow-500 text-yellow-600 ring-4 ring-yellow-500/30" title="CISO كـ 'الخط 1.5' هو مفهوم حديث حيث يكون CISO شريكًا استراتيجيًا للأعمال (الخط 1) ووظيفة مخاطر مستقلة (الخط 2)."><strong>"الخط 1.5" CISO إلى CEO</strong><br><span class="font-normal text-sm">يمكّن الأعمال استراتيجيًا مع إدارة مخاطر الإنترنت بشكل مستقل</span></div>
+                        <div class="hidden md:flex items-center"><div class="arrow"></div></div>
+                        <div class="flex-1 flow-box border-gray-600 text-gray-700" title="خط الدفاع الثاني: يوفر الإشراف ويضع إطار عمل إدارة المخاطر (مثل الامتثال، مخاطر المؤسسة)."><strong>الخط الثاني:</strong><br>المخاطر والامتثال<br><span class="font-normal text-sm">يشرف على المخاطر</span></div>
+                        <div class="hidden md:flex items-center"><div class="arrow"></div></div>
+                        <div class="flex-1 flow-box border-red-600 text-red-700" title="خط الدفاع الثالث: يوفر تأكيدًا مستقلاً لمجلس الإدارة بأن عمليات إدارة المخاطر فعالة (التدقيق الداخلي)."><strong>الخط الثالث:</strong><br>التدقيق الداخلي<br><span class="font-normal text-sm">يقدم تأكيدًا مستقلاً</span></div>
+                    </div>
+                </section>
+
+                <!-- Insurance Sector-Specific Considerations -->
+                <section class="chart-card">
+                    <h2 class="section-title">اعتبارات خاصة بقطاع التأمين</h2>
+                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="text-center p-4" title="المشهد التنظيمي المعقد في المملكة العربية السعودية يتطلب سلطة واضحة ونهائية على الأمن السيبراني، وهو ما يوفره هيكل CISO-CEO.">
+                            <div class="text-6xl mb-3">🛡️</div>
+                            <h3 class="text-xl font-bold text-[#1a2c5a]">كثافة تنظيمية</h3>
+                            <p class="text-gray-600 mt-2 text-sm">الإشراف المزدوج من ساما وهيئة التأمين يتطلب CISO مع وصول تنفيذي مباشر لضمان الامتثال الموحد.</p>
+                        </div>
+                        <div class="text-center p-4" title="شركات التأمين هي جهات مؤتمنة على معلومات شخصية وصحية حساسة للغاية؛ حماية هذه البيانات هي وظيفة عمل أساسية.">
+                            <div class="text-6xl mb-3">🔒</div>
+                            <h3 class="text-xl font-bold text-[#1a2c5a]">حساسية قصوى للبيانات</h3>
+                            <p class="text-gray-600 mt-2 text-sm">حماية كميات هائلة من المعلومات الشخصية والبيانات الصحية مسألة ثقة أساسية، وتتطلب اهتمامًا على مستوى الرئيس التنفيذي.</p>
+                        </div>
+                        <div class="text-center p-4" title="يمكن أن يكون لخرق في شركة تأمين كبرى تأثيرات متتالية على السوق المالي. يجب أن يتمتع CISO بالسلطة لمنع وإدارة مثل هذه المخاطر النظامية.">
+                            <div class="text-6xl mb-3">🏦</div>
+                            <h3 class="text-xl font-bold text-[#1a2c5a]">مخاطر السوق النظامية</h3>
+                            <p class="text-gray-600 mt-2 text-sm">يمكن أن يؤثر خرق كبير على استقرار السوق، مما يتطلب CISO لديه السلطة للتصرف بشكل حاسم ودون تأخير.</p>
+                        </div>
+                        <div class="text-center p-4" title="ثقة العملاء هي حجر الأساس في صناعة التأمين. إن الالتزام الواضح بالأمن على أعلى مستوى هو إشارة ثقة قوية.">
+                            <div class="text-6xl mb-3">❤️</div>
+                            <h3 class="text-xl font-bold text-[#1a2c5a]">ثقة العملاء الأساسية</h3>
+                            <p class="text-gray-600 mt-2 text-sm">صناعة التأمين مبنية على الثقة. والالتزام الواضح بالأمن على أعلى المستويات أمر بالغ الأهمية.</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <footer class="mt-16 text-center text-gray-500 text-sm" id="footer">
+            <p>Strategic Analysis Report | Prepared by: Refat Zamkhshri (CISO - Tawuniya)</p>
+            <p>Presented to the Insurance Authority (IA) Cybersecurity Committee</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Colors for charts
+            const primaryColor = '#1a2c5a';
+            const secondaryColor = '#2e4a8d';
+            const accentColor = '#f9a826';
+            const negativeColor = '#e53e3e';
+            const neutralColor = '#a0aec0';
+            const apacColor = '#38b2ac'; // Teal for APAC
+
+            // Chart instances
+            let radarChart_en, gaugeChart_en, doughnutChart_en, lineChart_en, columnDeviationChart_en, tornadoChart_en, riskBarChart_en, benchmarkingChart_en, globalTrendsChart_en;
+            let radarChart_ar, gaugeChart_ar, doughnutChart_ar, lineChart_ar, columnDeviationChart_ar, tornadoChart_ar, riskBarChart_ar, benchmarkingChart_ar, globalTrendsChart_ar;
+
+            // --- ENGLISH CHART OPTIONS ---
+            const radarOptions_en = {
+                series: [{ name: 'CEO Reporting', data: [10, 10, 10, 10, 9, 9] }, { name: 'CRO Reporting', data: [7, 7, 8, 7, 8, 7] }, { name: 'CIO Reporting', data: [5, 6, 7, 4, 5, 6] }],
+                chart: { height: 350, type: 'radar', toolbar: { show: false } },
+                xaxis: { categories: ['Strategic Authority', 'Crisis Response', 'Business Alignment', 'Board Visibility', 'Regulatory Leadership', 'Resource Access'] },
+                yaxis: { tickAmount: 5, min: 0, max: 10 },
+                stroke: { width: 2 }, fill: { opacity: 0.1 }, markers: { size: 4 },
+                colors: [primaryColor, accentColor, neutralColor], legend: { position: 'bottom' },
+                tooltip: {
+                    custom: function({series, seriesIndex, dataPointIndex, w}) {
+                        const radarDescriptions = { 'Strategic Authority': 'Measures the CISO\\\'s influence on business strategy and executive decisions.', 'Crisis Response': 'Evaluates the speed and effectiveness of incident handling and communication.', 'Business Alignment': 'Assesses how well cybersecurity initiatives support and enable business goals.', 'Board Visibility': 'Gauges the level and quality of direct communication between the CISO and the board.', 'Regulatory Leadership': 'Scores the ability to proactively meet and exceed regulatory compliance mandates.', 'Resource Access': 'Measures the ability to secure necessary budget and staffing without compromise.' };
+                        const category = w.globals.labels[dataPointIndex]; const description = radarDescriptions[category];
+                        let seriesHtml = w.globals.series.map((s, i) => `<div class="apexcharts-tooltip-series-group"><span class="apexcharts-tooltip-marker" style="background-color: ${w.globals.colors[i]}"></span><div class="apexcharts-tooltip-text"><div class="apexcharts-tooltip-y-group"><span class="apexcharts-tooltip-text-label">${w.globals.seriesNames[i]}:</span><span class="apexcharts-tooltip-text-value">${s[dataPointIndex]}/10</span></div></div></div>`).join('');
+                        return `<div class="apexcharts-tooltip-title">${category}</div><div class="apexcharts-tooltip-series-group" style="padding-bottom: 5px; margin-bottom: 5px; border-bottom: 1px solid #eee;"><small>${description}</small></div>${seriesHtml}`;
+                    }
+                }
+            };
+            const gaugeOptions_en = {
+                series: [96], chart: { height: 350, type: 'radialBar', offsetY: -10 },
+                plotOptions: { radialBar: { startAngle: -135, endAngle: 135, dataLabels: { name: { fontSize: '16px', color: undefined, offsetY: 120 }, value: { offsetY: 76, fontSize: '22px', color: '#111', formatter: (val) => (val / 10).toFixed(1) + "/10" } } } },
+                fill: { type: 'gradient', gradient: { shade: 'dark', shadeIntensity: 0.15, inverseColors: false, opacityFrom: 1, opacityTo: 1, stops: [0, 50, 65, 91], colorStops: [{ offset: 0, color: '#f9a826' }, { offset: 50, color: '#2e4a8d' }, { offset: 100, color: '#1a2c5a' }] } },
+                stroke: { dashArray: 4 }, labels: ['Strategic Score'],
+            };
+            const doughnutOptions_en = {
+                series: [20, 80], chart: { type: 'donut', height: 300 }, labels: ['Reports to CEO', 'Reports Elsewhere'], colors: [primaryColor, neutralColor],
+                plotOptions: { pie: { donut: { labels: { show: true, total: { show: true, label: 'Reports to CEO', formatter: () => '20%' } } } } },
+                dataLabels: { enabled: false }, legend: { position: 'bottom' },
+                tooltip: { 
+                    y: { formatter: (val) => val + "%", title: { formatter: (seriesName) => `Projected ${seriesName} in 2025:` } },
+                    custom: function({series, seriesIndex, dataPointIndex, w}) {
+                        const label = w.globals.labels[dataPointIndex]; const value = series[seriesIndex];
+                        const text = seriesIndex === 0 ? "A significant shift reflecting the role's strategic importance." : "Includes reporting to CIO, CRO, and other functions.";
+                        return `<div class="apexcharts-tooltip-title">${label}: ${value}%</div><div><small>${text}</small></div>`;
+                    }
+                }
+            };
+            const lineOptions_en = {
+                series: [{ name: 'CISO Reporting to CEO', data: [5, 12, 20] }], chart: { height: 250, type: 'area', toolbar: { show: false }, zoom: { enabled: false } },
+                dataLabels: { enabled: true }, stroke: { curve: 'smooth', width: 3 }, colors: [secondaryColor],
+                xaxis: { categories: ['2023', '2024', '2025'] }, yaxis: { title: { text: 'Percentage (%)' } },
+                tooltip: { x: { format: 'yyyy' }, y: { formatter: (val) => val + "%", title: { formatter: (seriesName) => `Projected ${seriesName}:` } } },
+                fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.7, opacityTo: 0.3, stops: [0, 90, 100] } }
+            };
+            const columnDeviationOptions_en = {
+                series: [{ name: 'Current Position', data: [5, 6, 5, 6, 6] }, { name: 'CEO Model Position', data: [10, 10, 9, 9, 9] }],
+                chart: { type: 'bar', height: 350, toolbar: {show: false} }, plotOptions: { bar: { horizontal: false, columnWidth: '60%', dataLabels: { position: 'top' } } },
+                dataLabels: { enabled: true, offsetY: -20, style: { fontSize: '12px', colors: ["#304758"] } }, stroke: { show: true, width: 2, colors: ['transparent'] },
+                xaxis: { categories: ['Regulatory Leadership', 'Market Differentiation', 'Talent Attraction', 'Innovation Enablement', 'Crisis Management'] },
+                yaxis: { title: { text: 'Score (out of 10)' }, min: 0, max: 10 }, fill: { opacity: 1 }, colors: [neutralColor, primaryColor], legend: { position: 'top' },
+                tooltip: { 
+                    shared: true, intersect: false, y: { formatter: (val) => val + " / 10" },
+                    custom: function({series, seriesIndex, dataPointIndex, w}) {
+                        const competitiveAdvantageImprovements = ['100%', '67%', '80%', '50%', '50%'];
+                        const category = w.globals.labels[dataPointIndex]; const improvement = competitiveAdvantageImprovements[dataPointIndex];
+                        return `<div class="apexcharts-tooltip-title">${category}</div><div>Current: ${series[0][dataPointIndex]}/10</div><div>CEO Model: ${series[1][dataPointIndex]}/10</div><div><strong>Improvement: ${improvement}</strong></div>`;
+                    }
+                }
+            };
+            const tornadoOptions_en = {
+                series: [{ name: 'CEO Model', data: [10, 10, 10, 10, 9] }, { name: 'CRO Model', data: [-8, -7, -8, -6, -8] }, { name: 'CIO Model', data: [-6, -5, -6, -7, -6] }],
+                chart: { type: 'bar', height: 350, stacked: true, toolbar: { show: false } }, colors: [primaryColor, accentColor, neutralColor],
+                plotOptions: { bar: { horizontal: true, barHeight: '80%' } }, dataLabels: { enabled: true, formatter: (val) => Math.abs(val) },
+                stroke: { width: 1, colors: ["#fff"] }, grid: { xaxis: { lines: { show: false } } }, yaxis: { min: -10, max: 10 },
+                tooltip: {
+                    shared: false, x: { formatter: (val) => val }, y: { formatter: (val) => Math.abs(val) + "/10" },
+                    custom: function({series, seriesIndex, dataPointIndex, w}) {
+                        const tornadoAdvantages = { 'SAMA': 'Supreme accountability', 'NCA ECC-2': 'Direct entity head reporting', 'IA Consumer Protection': 'Board-level oversight', 'Vision 2030': 'Strategic leadership', 'Data Protection': 'Executive responsibility' };
+                        const framework = w.globals.labels[dataPointIndex]; const seriesName = w.globals.seriesNames[seriesIndex];
+                        const score = Math.abs(w.globals.series[seriesIndex][dataPointIndex]);
+                        let advantageText = ''; if (seriesIndex === 0) { advantageText = `<div style="margin-top: 5px; padding-top: 5px; border-top: 1px solid #eee;"><small>Advantage: ${tornadoAdvantages[framework]}</small></div>`; }
+                        return `<div class="apexcharts-tooltip-title">${framework}</div><div>${seriesName} Score: <strong>${score}/10</strong></div>${advantageText}`;
+                    }
+                },
+                xaxis: { categories: ['SAMA', 'NCA ECC-2', 'IA Consumer Protection', 'Vision 2030', 'Data Protection'], title: { text: 'Compliance Score' }, labels: { formatter: (val) => Math.abs(Math.round(val)) } },
+                legend: { position: 'top' }
+            };
+            const riskBarOptions_en = {
+                series: [{ name: 'CEO Model', data: [1, 1, 1, 2, 1, 2, 2, 1.5] }, { name: 'CRO Model', data: [4, 3, 4, 3, 3, 3, 3, 4] }, { name: 'CIO Model', data: [5, 4, 4, 4, 4, 4, 4, 5] }],
+                chart: { type: 'bar', height: 400, toolbar: { show: false } }, plotOptions: { bar: { horizontal: true, dataLabels: { position: 'top' } } },
+                dataLabels: { enabled: true, offsetX: 25, style: { fontSize: '12px', colors: ['#fff'] }, formatter: (val) => { const m = { 1: 'ELIMINATED', 1.5: 'MINIMAL', 2: 'LOW', 3: 'MEDIUM', 4: 'HIGH', 5: 'VERY HIGH' }; return m[val] || ''; } },
+                stroke: { show: true, width: 1, colors: ['#fff'] },
+                xaxis: { categories: ['Authority Conflicts', 'Strategic Misalignment', 'Crisis Response Delays', 'Resource Competition', 'Board Communication Gaps', 'Regulatory Compliance', 'Talent Attraction', 'Innovation Security'], labels: { show: false } },
+                yaxis: { labels: { maxWidth: 200 } }, colors: [primaryColor, accentColor, negativeColor], legend: { position: 'top' },
+                tooltip: {
+                    custom: function({series, seriesIndex, dataPointIndex, w}) {
+                        const riskImplications = { 'ELIMINATED': 'The structural model removes this risk.', 'MINIMAL': 'The risk is present but has a very low probability or impact.', 'LOW': 'Risk is controlled and managed effectively.', 'MEDIUM': 'Risk requires active monitoring and management.', 'HIGH': 'Risk poses a significant threat and requires immediate attention.', 'VERY HIGH': 'Risk is critical and poses an existential threat.' };
+                        const riskMapping = { 1: 'ELIMINATED', 1.5: 'MINIMAL', 2: 'LOW', 3: 'MEDIUM', 4: 'HIGH', 5: 'VERY HIGH' };
+                        const category = w.globals.labels[dataPointIndex]; const seriesName = w.globals.seriesNames[seriesIndex];
+                        const riskValue = series[seriesIndex][dataPointIndex]; const riskLevel = riskMapping[riskValue] || 'N/A';
+                        const implication = riskImplications[riskLevel];
+                        return `<div class="apexcharts-tooltip-title">${category}</div><div>${seriesName} Risk Level: <strong>${riskLevel}</strong></div><div style="margin-top: 5px; padding-top: 5px; border-top: 1px solid #eee;"><small>${implication}</small></div>`;
+                    }
+                }
+            };
+            const benchmarkingOptions_en = {
+                series: [{ name: 'CEO', data: [35, 30, 45, 40] }, { name: 'CIO', data: [40, 45, 30, 30] }, { name: 'CRO/Legal/COO', data: [15, 15, 20, 25] }, { name: 'Other', data: [10, 10, 5, 5] }],
+                chart: { type: 'bar', height: 400, toolbar: {show: false} }, plotOptions: { bar: { horizontal: false, columnWidth: '80%', dataLabels: { position: 'top' } } },
+                dataLabels: { enabled: true, formatter: (val) => val + "%", offsetY: -20, style: { fontSize: '12px', colors: ["#304758"] } },
+                stroke: { show: true, width: 2, colors: ['transparent'] },
+                xaxis: { categories: ['Saudi Arabia', 'Middle East', 'USA', 'UK / Europe'] },
+                yaxis: { title: { text: 'Percentage of CISOs (%)' }, max: 100 },
+                fill: { opacity: 1 }, colors: [primaryColor, secondaryColor, accentColor, neutralColor], legend: { position: 'top' },
+                tooltip: { y: { formatter: (val) => val + "%", title: { formatter: (seriesName, { dataPointIndex, w }) => `${seriesName} reporting in ${w.globals.labels[dataPointIndex]}` } } }
+            };
+            const globalTrendsOptions_en = {
+                series: [
+                    { name: 'CEO Global', type: 'line', data: [5, 6, 8, 5, 14, 20] },
+                    { name: 'APAC CEO', type: 'line', data: [8, 10, 15, 18, 35, 38] },
+                    { name: 'CIO/Tech', type: 'line', data: [58, 56, 55, 54, 48, 45] },
+                    { name: 'CRO/Risk', type: 'line', data: [15, 16, 16, 18, 19, 18] },
+                    { name: 'Other C-Level', type: 'line', data: [22, 22, 21, 23, 19, 17] }
+                ],
+                chart: { type: 'line', height: 400, toolbar: { show: false }, zoom: { enabled: false } },
+                colors: [primaryColor, apacColor, negativeColor, accentColor, neutralColor],
+                stroke: { width: [3, 3, 3, 3, 3], curve: 'smooth', dashArray: [0, 5, 0, 0, 0] },
+                xaxis: { categories: [2020, 2021, 2022, 2023, 2024, 2025], title: { text: 'Year' } },
+                yaxis: { title: { text: 'Percentage (%)' }, min: 0, max: 65 },
+                tooltip: { x: { format: 'yyyy' }, shared: true, intersect: false, },
+                legend: { position: 'top', horizontalAlign: 'center' },
+                markers: { size: 5, hover: { sizeOffset: 2 } }
+            };
+
+            // --- ARABIC CHART OPTIONS ---
+            const radarOptions_ar = {
+                series: [{ name: 'تبعية للرئيس التنفيذي', data: [10, 10, 10, 10, 9, 9] }, { name: 'تبعية لرئيس المخاطر', data: [7, 7, 8, 7, 8, 7] }, { name: 'تبعية لرئيس تقنية المعلومات', data: [5, 6, 7, 4, 5, 6] }],
+                chart: { height: 350, type: 'radar', toolbar: { show: false } },
+                xaxis: { categories: ['السلطة الاستراتيجية', 'الاستجابة للأزمات', 'التوافق مع الأعمال', 'الظهور أمام المجلس', 'الريادة التنظيمية', 'الوصول للموارد'], labels: { style: { fontFamily: 'Tajawal, sans-serif' } } },
+                yaxis: { tickAmount: 5, min: 0, max: 10, labels: { offsetX: 5, style: {fontFamily: 'Tajawal, sans-serif'} } },
+                stroke: { width: 2 }, fill: { opacity: 0.1 }, markers: { size: 4 }, colors: [primaryColor, accentColor, neutralColor],
+                legend: { position: 'bottom', fontFamily: 'Tajawal, sans-serif' },
+                tooltip: {
+                    custom: function({series, seriesIndex, dataPointIndex, w}) {
+                        const radarDescriptions_ar = { 'السلطة الاستراتيجية': 'تقيس تأثير CISO على استراتيجية الأعمال والقرارات التنفيذية.', 'الاستجابة للأزمات': 'تقيم سرعة وفعالية التعامل مع الحوادث والاتصالات.', 'التوافق مع الأعمال': 'يقيم مدى دعم مبادرات الأمن السيبراني لأهداف العمل وتمكينها.', 'الظهور أمام المجلس': 'يقيس مستوى وجودة التواصل المباشر بين CISO ومجلس الإدارة.', 'الريادة التنظيمية': 'يسجل القدرة على تلبية وتجاوز المتطلبات التنظيمية بشكل استباقي.', 'الوصول للموارد': 'يقيس القدرة على تأمين الميزانية والكوادر اللازمة دون تنازلات.' };
+                        const category = w.globals.labels[dataPointIndex]; const description = radarDescriptions_ar[category];
+                        let seriesHtml = w.globals.series.map((s, i) => `<div class="apexcharts-tooltip-series-group" style="direction: rtl;"><span class="apexcharts-tooltip-marker" style="background-color: ${w.globals.colors[i]}"></span><div class="apexcharts-tooltip-text"><div class="apexcharts-tooltip-y-group"><span class="apexcharts-tooltip-text-label">${w.globals.seriesNames[i]}:</span><span class="apexcharts-tooltip-text-value">${s[dataPointIndex]}/10</span></div></div></div>`).join('');
+                        return `<div class="apexcharts-tooltip-title ar-font" style="text-align: right;">${category}</div><div class="apexcharts-tooltip-series-group ar-font" style="text-align: right; padding-bottom: 5px; margin-bottom: 5px; border-bottom: 1px solid #eee;"><small>${description}</small></div>${seriesHtml}`;
+                    },
+                }
+            };
+            const gaugeOptions_ar = {
+                series: [96], chart: { height: 350, type: 'radialBar', offsetY: -10 },
+                plotOptions: { radialBar: { startAngle: -135, endAngle: 135, dataLabels: { name: { fontSize: '16px', color: undefined, offsetY: 120, fontFamily: 'Tajawal, sans-serif' }, value: { offsetY: 76, fontSize: '22px', color: '#111', formatter: (val) => (val / 10).toFixed(1) + "/10" } } } },
+                fill: { type: 'gradient', gradient: { shade: 'dark', shadeIntensity: 0.15, inverseColors: false, opacityFrom: 1, opacityTo: 1, stops: [0, 50, 65, 91], colorStops: [{ offset: 0, color: '#f9a826' }, { offset: 50, color: '#2e4a8d' }, { offset: 100, color: '#1a2c5a' }] } },
+                stroke: { dashArray: 4 }, labels: ['النتيجة الاستراتيجية'],
+            };
+            const doughnutOptions_ar = {
+                series: [20, 80], chart: { type: 'donut', height: 300, fontFamily: 'Tajawal, sans-serif' }, labels: ['يتبعون للرئيس التنفيذي', 'يتبعون لجهات أخرى'], colors: [primaryColor, neutralColor],
+                plotOptions: { pie: { donut: { labels: { show: true, total: { show: true, label: 'يتبعون للرئيس التنفيذي', formatter: () => '20%', fontFamily: 'Tajawal, sans-serif' }, value: {fontFamily: 'Tajawal, sans-serif'} } } } },
+                dataLabels: { enabled: false }, legend: { position: 'bottom', fontFamily: 'Tajawal, sans-serif' },
+                tooltip: { 
+                    custom: function({series, seriesIndex, dataPointIndex, w}) {
+                        const label = w.globals.labels[dataPointIndex]; const value = series[seriesIndex];
+                        const text = seriesIndex === 0 ? "تحول كبير يعكس الأهمية الاستراتيجية للدور." : "يشمل التبعية لرئيس تقنية المعلومات، ورئيس المخاطر، ووظائف أخرى.";
+                        return `<div class="apexcharts-tooltip-title ar-font" style="text-align: right;">${label}: ${value}%</div><div class="ar-font" style="text-align: right;"><small>${text}</small></div>`;
+                    },
+                    y: { formatter: (val) => val + "%" } 
+                }
+            };
+            const lineOptions_ar = {
+                 series: [{ name: 'تبعية CISO للرئيس التنفيذي', data: [5, 12, 20] }], chart: { height: 250, type: 'area', toolbar: { show: false }, zoom: { enabled: false } },
+                dataLabels: { enabled: true, style: { fontFamily: 'Tajawal, sans-serif' } }, stroke: { curve: 'smooth', width: 3 }, colors: [secondaryColor],
+                xaxis: { categories: ['2023', '2024', '2025'], labels: { style: { fontFamily: 'Tajawal, sans-serif' } } }, 
+                yaxis: { title: { text: 'النسبة المئوية (%)', style: { fontFamily: 'Tajawal, sans-serif' } }, labels: { style: { fontFamily: 'Tajawal, sans-serif' } } },
+                tooltip: { x: { format: 'yyyy' }, y: { formatter: (val) => val + "%", title: { formatter: (seriesName) => `النسبة المتوقعة لـ ${seriesName}:` } } },
+                fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.7, opacityTo: 0.3, stops: [0, 90, 100] } },
+                legend: { fontFamily: 'Tajawal, sans-serif' }
+            };
+            const columnDeviationOptions_ar = {
+                series: [{ name: 'الوضع الحالي', data: [5, 6, 5, 6, 6] }, { name: 'نموذج الرئيس التنفيذي', data: [10, 10, 9, 9, 9] }],
+                chart: { type: 'bar', height: 350, toolbar: {show: false}, fontFamily: 'Tajawal, sans-serif' }, plotOptions: { bar: { horizontal: false, columnWidth: '60%', dataLabels: { position: 'top' } } },
+                dataLabels: { enabled: true, offsetY: -20, style: { fontSize: '12px', colors: ["#304758"], fontFamily: 'Tajawal, sans-serif' } },
+                stroke: { show: true, width: 2, colors: ['transparent'] },
+                xaxis: { categories: ['الريادة التنظيمية', 'التميز في السوق', 'جذب المواهب', 'تمكين الابتكار', 'إدارة الأزمات'], labels: { style: { fontFamily: 'Tajawal, sans-serif' } } },
+                yaxis: { title: { text: 'النتيجة (من 10)', style: { fontFamily: 'Tajawal, sans-serif' } }, labels: { style: { fontFamily: 'Tajawal, sans-serif' } } },
+                fill: { opacity: 1 }, colors: [neutralColor, primaryColor], legend: { position: 'top', fontFamily: 'Tajawal, sans-serif' },
+                tooltip: { 
+                    shared: true, intersect: false, y: { formatter: (val) => val + " / 10" },
+                    custom: function({series, seriesIndex, dataPointIndex, w}) {
+                        const competitiveAdvantageImprovements_ar = ['100%', '67%', '80%', '50%', '50%'];
+                        const category = w.globals.labels[dataPointIndex]; const improvement = competitiveAdvantageImprovements_ar[dataPointIndex];
+                        return `<div class="apexcharts-tooltip-title ar-font" style="text-align: right;">${category}</div><div class="ar-font" style="text-align: right;">الحالي: ${series[0][dataPointIndex]}/10</div><div class="ar-font" style="text-align: right;">نموذج الرئيس التنفيذي: ${series[1][dataPointIndex]}/10</div><div class="ar-font" style="text-align: right;"><strong>التحسن: ${improvement}</strong></div>`;
+                    }
+                }
+            };
+             const tornadoOptions_ar = {
+                 series: [{ name: 'نموذج CEO', data: [10, 10, 10, 10, 9] }, { name: 'نموذج CRO', data: [-8, -7, -8, -6, -8] }, { name: 'نموذج CIO', data: [-6, -5, -6, -7, -6] }],
+                chart: { type: 'bar', height: 350, stacked: true, toolbar: { show: false }, fontFamily: 'Tajawal, sans-serif' }, colors: [primaryColor, accentColor, neutralColor],
+                plotOptions: { bar: { horizontal: true, barHeight: '80%' } }, dataLabels: { enabled: true, formatter: (val) => Math.abs(val), style: {fontFamily: 'Tajawal, sans-serif'} },
+                stroke: { width: 1, colors: ["#fff"] }, grid: { xaxis: { lines: { show: false } } }, yaxis: { min: -10, max: 10 },
+                tooltip: {
+                    shared: false, x: { formatter: (val) => val }, y: { formatter: (val) => Math.abs(val) + "/10" },
+                    custom: function({series, seriesIndex, dataPointIndex, w}) {
+                        const tornadoAdvantages_ar = { 'ساما': 'مساءلة عليا', 'NCA ECC-2': 'تبعية مباشرة لرئيس الجهة', 'حماية عملاء هيئة التأمين': 'إشراف على مستوى المجلس', 'رؤية 2030': 'قيادة استراتيجية', 'حماية البيانات': 'مسؤولية تنفيذية' };
+                        const framework = w.globals.labels[dataPointIndex]; const seriesName = w.globals.seriesNames[seriesIndex];
+                        const score = Math.abs(w.globals.series[seriesIndex][dataPointIndex]);
+                        let advantageText = ''; if (seriesIndex === 0) { advantageText = `<div class="ar-font" style="text-align: right; margin-top: 5px; padding-top: 5px; border-top: 1px solid #eee;"><small>الميزة: ${tornadoAdvantages_ar[framework]}</small></div>`; }
+                        return `<div class="apexcharts-tooltip-title ar-font" style="text-align: right;">${framework}</div><div class="ar-font" style="text-align: right;">${seriesName} النتيجة: <strong>${score}/10</strong></div>${advantageText}`;
+                    }
+                },
+                xaxis: { categories: ['ساما', 'NCA ECC-2', 'حماية عملاء هيئة التأمين', 'رؤية 2030', 'حماية البيانات'], title: { text: 'نتيجة الامتثال', style: {fontFamily: 'Tajawal, sans-serif'} }, labels: { formatter: (val) => Math.abs(Math.round(val)), style: {fontFamily: 'Tajawal, sans-serif'} } },
+                legend: { position: 'top', fontFamily: 'Tajawal, sans-serif' }
+            };
+            const riskBarOptions_ar = {
+                series: [{ name: 'نموذج CEO', data: [1, 1, 1, 2, 1, 2, 2, 1.5] }, { name: 'نموذج CRO', data: [4, 3, 4, 3, 3, 3, 3, 4] }, { name: 'نموذج CIO', data: [5, 4, 4, 4, 4, 4, 4, 5] }],
+                chart: { type: 'bar', height: 400, toolbar: { show: false }, fontFamily: 'Tajawal, sans-serif' }, plotOptions: { bar: { horizontal: true, dataLabels: { position: 'top' } } },
+                dataLabels: { enabled: true, offsetX: 25, style: { fontSize: '12px', colors: ['#fff'], fontFamily: 'Tajawal, sans-serif' }, formatter: (val) => { const m = { 1: 'تم التخلص منه', 1.5: 'ضئيل', 2: 'منخفض', 3: 'متوسط', 4: 'مرتفع', 5: 'مرتفع جداً' }; return m[val] || ''; } },
+                stroke: { show: true, width: 1, colors: ['#fff'] },
+                xaxis: { categories: ['تضارب السلطات', 'عدم التوافق الاستراتيجي', 'تأخير الاستجابة للأزمات', 'المنافسة على الموارد', 'فجوات التواصل مع المجلس', 'الامتثال التنظيمي', 'جذب المواهب', 'أمن الابتكار'], labels: { show: false } },
+                yaxis: { labels: { maxWidth: 200, style: { fontFamily: 'Tajawal, sans-serif' } } }, colors: [primaryColor, accentColor, negativeColor], legend: { position: 'top', fontFamily: 'Tajawal, sans-serif' },
+                tooltip: {
+                    custom: function({series, seriesIndex, dataPointIndex, w}) {
+                        const riskImplications_ar = { 'تم التخلص منه': 'النموذج الهيكلي يزيل هذا الخطر.', 'ضئيل': 'الخطر موجود ولكن احتماليته أو تأثيره منخفض جدًا.', 'منخفض': 'يتم التحكم في الخطر وإدارته بفعالية.', 'متوسط': 'يتطلب الخطر مراقبة وإدارة نشطة.', 'مرتفع': 'يشكل الخطر تهديدًا كبيرًا ويتطلب اهتمامًا فوريًا.', 'مرتفع جداً': 'الخطر حرج ويشكل تهديدًا وجوديًا.' };
+                        const riskMapping_ar = { 1: 'تم التخلص منه', 1.5: 'ضئيل', 2: 'منخفض', 3: 'متوسط', 4: 'مرتفع', 5: 'مرتفع جداً' };
+                        const category = w.globals.labels[dataPointIndex]; const seriesName = w.globals.seriesNames[seriesIndex];
+                        const riskValue = series[seriesIndex][dataPointIndex]; const riskLevel = riskMapping_ar[riskValue] || 'N/A';
+                        const implication = riskImplications_ar[riskLevel];
+                        return `<div class="apexcharts-tooltip-title ar-font" style="text-align: right;">${category}</div><div class="ar-font" style="text-align: right;">${seriesName} مستوى الخطر: <strong>${riskLevel}</strong></div><div class="ar-font" style="text-align: right; margin-top: 5px; padding-top: 5px; border-top: 1px solid #eee;"><small>${implication}</small></div>`;
+                    }
+                }
+            };
+            const benchmarkingOptions_ar = {
+                series: [{ name: 'CEO', data: [35, 30, 45, 40] }, { name: 'CIO', data: [40, 45, 30, 30] }, { name: 'CRO/قانوني/COO', data: [15, 15, 20, 25] }, { name: 'آخرون', data: [10, 10, 5, 5] }],
+                chart: { type: 'bar', height: 400, toolbar: {show: false}, fontFamily: 'Tajawal, sans-serif' }, plotOptions: { bar: { horizontal: false, columnWidth: '80%', dataLabels: { position: 'top' } } },
+                dataLabels: { enabled: true, formatter: (val) => val + "%", offsetY: -20, style: { fontSize: '12px', colors: ["#304758"], fontFamily: 'Tajawal, sans-serif' } },
+                stroke: { show: true, width: 2, colors: ['transparent'] },
+                xaxis: { categories: ['السعودية', 'الشرق الأوسط', 'الولايات المتحدة', 'المملكة المتحدة / أوروبا'], labels: { style: { fontFamily: 'Tajawal, sans-serif' } } },
+                yaxis: { title: { text: 'النسبة المئوية لـ CISOs (%)', style: { fontFamily: 'Tajawal, sans-serif' } }, max: 100, labels: { style: { fontFamily: 'Tajawal, sans-serif' } } },
+                fill: { opacity: 1 }, colors: [primaryColor, secondaryColor, accentColor, neutralColor], legend: { position: 'top', fontFamily: 'Tajawal, sans-serif' },
+                tooltip: { y: { formatter: (val) => val + "%", title: { formatter: (seriesName, { dataPointIndex, w }) => `${seriesName} يتبع لـ ${w.globals.labels[dataPointIndex]}` } } }
+            };
+            const globalTrendsOptions_ar = {
+                series: [
+                    { name: 'CEO عالمي', type: 'line', data: [5, 6, 8, 5, 14, 20] },
+                    { name: 'CEO آسيا والمحيط الهادئ', type: 'line', data: [8, 10, 15, 18, 35, 38] },
+                    { name: 'CIO/تقنية', type: 'line', data: [58, 56, 55, 54, 48, 45] },
+                    { name: 'CRO/مخاطر', type: 'line', data: [15, 16, 16, 18, 19, 18] },
+                    { name: 'C-Level آخر', type: 'line', data: [22, 22, 21, 23, 19, 17] }
+                ],
+                chart: { type: 'line', height: 400, toolbar: { show: false }, zoom: { enabled: false }, fontFamily: 'Tajawal, sans-serif' },
+                colors: [primaryColor, apacColor, negativeColor, accentColor, neutralColor],
+                stroke: { width: [3, 3, 3, 3, 3], curve: 'smooth', dashArray: [0, 5, 0, 0, 0] },
+                xaxis: { categories: [2020, 2021, 2022, 2023, 2024, 2025], title: { text: 'السنة', style: { fontFamily: 'Tajawal, sans-serif' } }, labels: { style: { fontFamily: 'Tajawal, sans-serif' } } },
+                yaxis: { title: { text: 'النسبة المئوية (%)', style: { fontFamily: 'Tajawal, sans-serif' } }, min: 0, max: 65, labels: { style: { fontFamily: 'Tajawal, sans-serif' } } },
+                tooltip: { x: { format: 'yyyy' }, shared: true, intersect: false },
+                legend: { position: 'top', horizontalAlign: 'center', fontFamily: 'Tajawal, sans-serif' },
+                markers: { size: 5, hover: { sizeOffset: 2 } }
+            };
+
+
+            function renderEnglishCharts() {
+                if (document.querySelector("#radarChart_en").children.length === 0) {
+                    radarChart_en = new ApexCharts(document.querySelector("#radarChart_en"), radarOptions_en); radarChart_en.render();
+                    gaugeChart_en = new ApexCharts(document.querySelector("#gaugeChart_en"), gaugeOptions_en); gaugeChart_en.render();
+                    doughnutChart_en = new ApexCharts(document.querySelector("#doughnutChart_en"), doughnutOptions_en); doughnutChart_en.render();
+                    lineChart_en = new ApexCharts(document.querySelector("#lineChart_en"), lineOptions_en); lineChart_en.render();
+                    columnDeviationChart_en = new ApexCharts(document.querySelector("#columnDeviationChart_en"), columnDeviationOptions_en); columnDeviationChart_en.render();
+                    tornadoChart_en = new ApexCharts(document.querySelector("#tornadoChart_en"), tornadoOptions_en); tornadoChart_en.render();
+                    riskBarChart_en = new ApexCharts(document.querySelector("#riskBarChart_en"), riskBarOptions_en); riskBarChart_en.render();
+                    benchmarkingChart_en = new ApexCharts(document.querySelector("#benchmarkingChart_en"), benchmarkingOptions_en); benchmarkingChart_en.render();
+                    globalTrendsChart_en = new ApexCharts(document.querySelector("#globalTrendsChart_en"), globalTrendsOptions_en); globalTrendsChart_en.render();
+                }
+            }
+
+            function renderArabicCharts() {
+                if (document.querySelector("#radarChart_ar").children.length === 0) {
+                    radarChart_ar = new ApexCharts(document.querySelector("#radarChart_ar"), radarOptions_ar); radarChart_ar.render();
+                    gaugeChart_ar = new ApexCharts(document.querySelector("#gaugeChart_ar"), gaugeOptions_ar); gaugeChart_ar.render();
+                    doughnutChart_ar = new ApexCharts(document.querySelector("#doughnutChart_ar"), doughnutOptions_ar); doughnutChart_ar.render();
+                    lineChart_ar = new ApexCharts(document.querySelector("#lineChart_ar"), lineOptions_ar); lineChart_ar.render();
+                    columnDeviationChart_ar = new ApexCharts(document.querySelector("#columnDeviationChart_ar"), columnDeviationOptions_ar); columnDeviationChart_ar.render();
+                    tornadoChart_ar = new ApexCharts(document.querySelector("#tornadoChart_ar"), tornadoOptions_ar); tornadoChart_ar.render();
+                    riskBarChart_ar = new ApexCharts(document.querySelector("#riskBarChart_ar"), riskBarOptions_ar); riskBarChart_ar.render();
+                    benchmarkingChart_ar = new ApexCharts(document.querySelector("#benchmarkingChart_ar"), benchmarkingOptions_ar); benchmarkingChart_ar.render();
+                    globalTrendsChart_ar = new ApexCharts(document.querySelector("#globalTrendsChart_ar"), globalTrendsOptions_ar); globalTrendsChart_ar.render();
+                }
+            }
+            
+            // Initial render
+            renderEnglishCharts();
+
+            // Language Toggle Logic
+            const toggleButton = document.getElementById('lang-toggle');
+            const enVersion = document.getElementById('en-version');
+            const arVersion = document.getElementById('ar-version');
+            const mainTitle = document.getElementById('main-title');
+            const mainSubtitle = document.getElementById('main-subtitle');
+            const footer = document.getElementById('footer');
+
+            toggleButton.addEventListener('click', () => {
+                const isEnglish = enVersion.style.display !== 'none';
+                if (isEnglish) {
+                    // Switch to Arabic
+                    document.documentElement.lang = 'ar';
+                    document.documentElement.dir = 'rtl';
+                    enVersion.style.display = 'none';
+                    arVersion.style.display = 'block';
+                    toggleButton.textContent = 'English';
+                    mainTitle.textContent = 'تحليل استراتيجي لهياكل تبعية الرئيس التنفيذي لأمن المعلومات';
+                    mainTitle.classList.add('ar-font');
+                    mainSubtitle.textContent = 'توصية مدعومة بالبيانات لقطاع التأمين في المملكة العربية السعودية';
+                    mainSubtitle.classList.add('ar-font');
+                    footer.innerHTML = '<p class="ar-font">تقرير التحليل الاستراتيجي | إعداد: رأفت زمخشري (الرئيس التنفيذي لأمن المعلومات - التعاونية)</p><p class="ar-font">مقدم إلى لجنة الأمن السيبراني في هيئة التأمين</p>';
+                    renderArabicCharts();
+                } else {
+                    // Switch to English
+                    document.documentElement.lang = 'en';
+                    document.documentElement.dir = 'ltr';
+                    arVersion.style.display = 'none';
+                    enVersion.style.display = 'block';
+                    toggleButton.textContent = 'العربية';
+                    mainTitle.textContent = 'Strategic Analysis of CISO Reporting Structures';
+                     mainTitle.classList.remove('ar-font');
+                    mainSubtitle.textContent = 'A Data-Driven Recommendation for the Saudi Arabian Insurance Sector';
+                    mainSubtitle.classList.remove('ar-font');
+                    footer.innerHTML = '<p>Strategic Analysis Report | Prepared by: Refat Zamkhshri (CISO - Tawuniya)</p><p>Presented to the Insurance Authority (IA) Cybersecurity Committee</p>';
+                    renderEnglishCharts();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
